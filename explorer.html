@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+  />
+  <title>弈研录 · 万象棋联动图鉴</title>
+  <style>
+    [hidden] {
+      display: none !important;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 60% 0, #242336, transparent 64%), #10101a;
+      color: #f6f2ea;
+      font: 15px/1.6 system-ui, 'PingFang SC', sans-serif;
+      --gold: #efca8c;
+      --soft: #b8b6ca;
+      --line: #ffffff18;
+      --panel: #1b1b29;
+      min-height: 100vh;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit;
+    }
+    button {
+      cursor: pointer;
+      background: none;
+      border: 0;
+      padding: 0;
+    }
+    button:hover {
+      color: var(--gold);
+    }
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: -2px;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1,
+    h2,
+    .name {
+      font-family: 'Songti SC', 'Noto Serif CJK SC', serif;
+    }
+    header {
+      border-bottom: 1px solid var(--line);
+      background: #12121dc9;
+    }
+    header > div,
+    main {
+      width: min(1200px, 94%);
+      margin: auto;
+    }
+    .row,
+    header > div {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    header > div {
+      height: 72px;
+    }
+    header b {
+      font: bold 23px 'Songti SC', serif;
+      letter-spacing: 2px;
+      color: var(--gold);
+    }
+    header span {
+      color: var(--soft);
+      font-size: 14px;
+    }
+    #subtitle {
+      border-left: 1px solid #ffffff30;
+      padding-left: 16px;
+    }
+    #version {
+      margin-left: auto;
+      color: var(--gold);
+      font: 13px monospace;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 24px;
+      padding: 26px 0;
+    }
+    aside,
+    section {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    aside {
+      padding: 17px 13px;
+      align-self: start;
+      position: sticky;
+      top: 14px;
+    }
+    aside h2 {
+      font-size: 20px;
+      margin: 0 5px 14px;
+    }
+    small,
+    .muted {
+      color: var(--soft);
+      font-size: 13px;
+      font-weight: 400;
+    }
+    .end {
+      margin-left: auto;
+    }
+    input,
+    select {
+      background: #12121d;
+      border: 1px solid #ffffff21;
+      border-radius: 9px;
+      padding: 9px 12px;
+      min-width: 0;
+      width: 100%;
+    }
+    input::placeholder {
+      color: #aaa8bd;
+    }
+    select {
+      font-size: 14px;
+      padding: 7px 8px;
+    }
+    aside .row {
+      gap: 7px;
+      margin-top: 8px;
+    }
+    #list {
+      overflow: auto;
+      height: calc(100vh - 316px);
+      min-height: 250px;
+      margin-top: 12px;
+      scrollbar-width: thin;
+      scrollbar-color: #525163 transparent;
+    }
+    #list button {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      text-align: left;
+      padding: 9px 8px;
+      border-radius: 9px;
+      gap: 11px;
+      font-size: 14px;
+    }
+    #list button:hover,
+    .tile:hover {
+      background: #ffffff09;
+    }
+    #list button[aria-pressed='true'] {
+      background: #f1ca8b15;
+      color: var(--gold);
+      box-shadow: inset 0 0 0 1px #efca8c5c;
+    }
+    #list span {
+      word-break: break-word;
+    }
+    #list small {
+      margin-left: auto;
+      font-variant-numeric: tabular-nums;
+    }
+    .icon {
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(125deg, #4e4b65, #2b293f);
+      border: 1px solid #ffffff2e;
+      flex: none;
+      overflow: hidden;
+      font: bold 19px serif;
+      color: var(--gold);
+    }
+    .icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero {
+      position: relative;
+      isolation: isolate;
+      min-height: 216px;
+      padding: 30px 40% 25px 30px;
+      background: radial-gradient(circle at 77% 55%, #87483e70, transparent 35%),
+        linear-gradient(115deg, #24243a, #31273a 63%, #2a202a);
+    }
+    .hero:before {
+      content: '';
+      position: absolute;
+      right: 7%;
+      top: -36%;
+      width: 40%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 1px solid #fdcb803d;
+      box-shadow: 0 0 0 12px #fdcb800a, 0 0 0 46px #fdcb8007, 0 0 0 47px #fdcb8022;
+      z-index: -2;
+    }
+    .hero > img {
+      position: absolute;
+      right: -2%;
+      top: -9%;
+      width: 49%;
+      height: 143%;
+      object-fit: contain;
+      z-index: -1;
+      filter: drop-shadow(0 8px 18px #0005);
+    }
+    .hero .icon {
+      position: absolute;
+      right: 13%;
+      top: 20%;
+      width: 124px;
+      height: 124px;
+      font-size: 54px;
+    }
+    #meta {
+      color: var(--gold);
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+    h1 {
+      font-size: clamp(30px, 3.5vw, 44px);
+      line-height: 1.3;
+      margin: 6px 0 10px;
+    }
+    #base {
+      color: #ece7f3;
+      white-space: pre-line;
+    }
+    #details {
+      color: var(--gold);
+      margin-top: 18px;
+      font-size: 14px;
+    }
+    .bar {
+      margin: 24px 0 14px;
+      flex-wrap: wrap;
+    }
+    .bar h2 {
+      font-size: 23px;
+    }
+    .bar select {
+      width: auto;
+      max-width: 55%;
+      margin-left: auto;
+    }
+    #links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tile {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 14px;
+      font-size: 14px;
+    }
+    .tile[aria-pressed='true'] {
+      background: #332c2d;
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .tile small {
+      display: block;
+      text-align: left;
+      font-size: 12px;
+    }
+    .tile .icon {
+      width: 34px;
+      height: 34px;
+      font-size: 16px;
+    }
+    #proof {
+      padding: 22px 24px;
+    }
+    #proof h2 {
+      font-size: 21px;
+    }
+    .badge {
+      border-radius: 6px;
+      padding: 3px 9px;
+      background: #c3b6ff15;
+      color: #d4c7ff;
+      font-size: 12px;
+    }
+    .gold {
+      color: var(--gold);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .quote {
+      padding: 17px;
+      background: #131420;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      overflow-wrap: anywhere;
+    }
+    .quote p {
+      margin: 10px 0 8px;
+      white-space: pre-line;
+      color: #dfdeeb;
+      font-size: 14px;
+    }
+    .quote small {
+      font-size: 12px;
+    }
+    .note {
+      border-left: 2px solid var(--gold);
+      padding: 1px 0 1px 12px;
+      color: #d8d4d9;
+      font-size: 14px;
+    }
+    .empty {
+      padding: 20px;
+      color: var(--soft);
+    }
+    footer {
+      margin: 20px 2px;
+      color: #aaa6b9;
+      font-size: 13px;
+    }
+    dialog {
+      color: inherit;
+      background: #202031;
+      border: 1px solid #ffffff30;
+      border-radius: 16px;
+      width: min(650px, 94%);
+      max-height: 85vh;
+      padding: 0 22px 16px;
+    }
+    dialog::backdrop {
+      background: #03040bc9;
+    }
+    dialog .row {
+      position: sticky;
+      top: 0;
+      background: #202031;
+      padding: 16px 0;
+    }
+    dialog article {
+      margin: 0 0 10px;
+    }
+    #close {
+      font-size: 17px;
+    }
+    #reset {
+      font-size: 13px;
+      color: var(--gold);
+    }
+    @media (max-width: 850px) {
+      main {
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 14px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 22px 32% 22px 20px;
+      }
+      .hero > img {
+        right: -6%;
+        top: 0;
+        height: 100%;
+        width: 46%;
+      }
+      .hero .icon {
+        width: 76px;
+        height: 76px;
+        right: 7%;
+        font-size: 31px;
+      }
+    }
+    @media (max-width: 680px) {
+      header > div {
+        height: 56px;
+        gap: 8px;
+      }
+      header b {
+        font-size: 19px;
+      }
+      #subtitle {
+        padding-left: 8px;
+      }
+      main {
+        display: block;
+        padding: 14px 0;
+      }
+      aside {
+        position: static;
+        margin-bottom: 14px;
+        padding: 12px;
+      }
+      aside h2 {
+        display: none;
+      }
+      aside .row {
+        flex-wrap: nowrap;
+      }
+      #list {
+        display: flex;
+        min-height: 0;
+        height: auto;
+        gap: 6px;
+      }
+      #list button {
+        min-width: max-content;
+        flex-direction: column;
+        padding: 7px 9px;
+        gap: 3px;
+        font-size: 12px;
+      }
+      #list small {
+        display: none;
+      }
+      .hero {
+        min-height: 185px;
+        padding: 17px 32% 17px 17px;
+      }
+      .hero > img {
+        right: -8%;
+        top: 2%;
+      }
+      #base {
+        font-size: 14px;
+      }
+      .bar {
+        gap: 8px;
+        margin: 16px 0 10px;
+      }
+      .bar h2 {
+        font-size: 19px;
+      }
+      .tile {
+        padding: 8px;
+        gap: 6px;
+      }
+      .tile .icon {
+        width: 28px;
+        height: 28px;
+      }
+      #proof {
+        padding: 15px;
+      }
+      #proof h2 {
+        font-size: 18px;
+      }
+      .row {
+        flex-wrap: wrap;
+      }
+      .quote {
+        padding: 13px;
+      }
+      .grid {
+        gap: 8px;
+      }
+      #version {
+        font-size: 12px;
+      }
+    }
+    __BOARD_CSS__
+  </style>
+  <header>
+    <div>
+      <svg aria-hidden="true" width="33" height="33" viewBox="0 0 36 36" stroke="#efca8c" fill="none">
+        <path d="M18 1L35 18 18 35 1 18Z M6 18L18 6 30 18 18 30Z M18 6V30M6 18H30" />
+        <circle cx="18" cy="18" r="5" fill="#efca8c" /></svg
+      ><b>弈研录</b><span id="subtitle">万象棋联动图鉴</span>
+      <nav hidden aria-label="浏览方式">
+        <button id="show-board" aria-pressed="true">实战组合</button>
+        <button id="show-atlas" aria-pressed="false">卡牌图鉴</button>
+      </nav>
+      <span id="version"></span>
+    </div>
+  </header>
+  <main id="board" hidden>
+    <aside aria-label="实战组合榜单">
+      <div class="switch" role="group" aria-label="排序目标">
+        <button data-goal="first" aria-pressed="true">登顶榜</button>
+        <button data-goal="top3" aria-pressed="false">稳定榜</button>
+      </div>
+      <div class="finder">
+        <input id="owned" type="search" placeholder="已有英雄，如 貂蝉 吕布" aria-label="按已有英雄筛选组合" />
+        <button id="clear" hidden>清空</button>
+      </div>
+      <div id="resolve-name" aria-live="polite" hidden></div>
+      <div class="row list-caption">
+        <span id="found" aria-live="polite"></span><span id="sort-label" class="end"></span>
+        <button id="prev" aria-label="上一个组合">‹</button><button id="next" aria-label="下一个组合">›</button>
+      </div>
+      <div id="ranking" aria-label="入选组合"></div>
+    </aside>
+    <div class="reading">
+      <div id="combination"></div>
+      <div id="result-status" class="sr-only" role="status" aria-atomic="true"></div>
+      <details id="method">
+        <summary>数据来源与入榜条件</summary>
+        <div></div>
+      </details>
+      <footer>腾讯官方卡面 · 万象棋大数据 · 仅供本地研究<br />卡牌及美术归原权利人所有。</footer>
+    </div>
+  </main>
+  <main id="atlas">
+    <aside>
+      <h2>选择卡牌</h2>
+      <input
+        id="search"
+        type="search"
+        placeholder="搜索英雄、卡牌或机制"
+        aria-label="搜索英雄、卡牌或机制"
+      />
+      <div class="row">
+        <select id="kind" aria-label="卡牌种类"></select
+        ><button id="reset" style="flex: none">重置</button>
+      </div>
+      <div id="list" aria-label="卡牌列表"></div>
+    </aside>
+    <div style="min-width: 0">
+      <section class="hero">
+        <div id="meta"></div>
+        <h1></h1>
+        <p id="base"></p>
+        <button id="details">查看完整卡面　↗</button>
+      </section>
+      <button id="reverse" hidden></button>
+      <div class="row bar">
+        <h2>机制搭档</h2>
+        <span id="count" class="muted" aria-live="polite"></span
+        ><select id="topic" aria-label="联动机制"></select>
+      </div>
+      <div id="links"></div>
+      <section id="proof" aria-live="polite"></section>
+      <footer>来源：腾讯官方卡面快照 · 联动由规则推导，未经对局验证。卡牌及美术归原权利人所有。</footer>
+    </div>
+  </main>
+  <dialog aria-labelledby="dialogTitle">
+    <div class="row">
+      <h2 id="dialogTitle"></h2>
+      <button id="close" class="end">关闭 ×</button>
+    </div>
+    <div id="full"></div>
+  </dialog>
+  <script type="application/json" id="data">
+    __DATA__
+  </script>
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const { cards, edges, version, board } = JSON.parse($('#data').textContent);
+    const ids = Object.keys(cards);
+    const byCard = new Map(ids.map((id) => [id, []]));
+    for (const edge of edges) for (const id of [edge.a, edge.b]) byCard.get(id).push(edge);
+    const start = ids.find((id) => cards[id].name === '周瑜') || ids[0];
+    let selected = start;
+    function el(tag, text, cls) {
+      const node = document.createElement(tag);
+      if (text != null) node.textContent = text;
+      if (cls) node.className = cls;
+      return node;
+    }
+    function portrait(card) {
+      const icon = el('span', card.thumb ? '' : card.name.slice(0, 1), 'icon');
+      icon.setAttribute('aria-hidden', 'true');
+      if (card.thumb) {
+        const img = el('img');
+        img.src = card.thumb;
+        img.alt = '';
+        icon.append(img);
+      }
+      return icon;
+    }
+    function fill(select, title, items) {
+      select.replaceChildren(new Option(title, ''));
+      for (const value of new Set(items)) select.add(new Option(value, value));
+    }
+    function list() {
+      const query = $('#search').value.trim().toLowerCase(),
+        kind = $('#kind').value;
+      const box = $('#list');
+      box.replaceChildren();
+      box.scrollTop = 0;
+      box.scrollLeft = 0;
+      for (const id of ids) {
+        const card = cards[id];
+        if (kind && card.kind !== kind) continue;
+        if (
+          query &&
+          ![
+            card.name,
+            card.faction,
+            ...card.rows.flatMap((r) => [r.name, r.text]),
+            ...byCard.get(id).map((e) => e.topic),
+          ].some((s) => s?.toLowerCase().includes(query))
+        )
+          continue;
+        const button = el('button');
+        button.dataset.id = id;
+        button.append(portrait(card), el('span', card.name), el('small', card.kind));
+        button.setAttribute('aria-pressed', id === selected);
+        button.onclick = () => choose(id);
+        box.append(button);
+      }
+      if (!box.children.length) box.append(el('p', '没有匹配的卡牌，试试其他关键词。', 'empty'));
+    }
+    function quote(id, row, heading) {
+      const card = cards[id],
+        box = el('article', null, 'quote'),
+        line = el('div', null, 'row');
+      const more = el('button', card.name + ' ↗', 'gold');
+      more.onclick = () => details(id);
+      line.append(portrait(card), more, el('small', heading, 'end'));
+      box.append(
+        line,
+        el('p', row.text),
+        el('small', [row.role, row.level ? row.level + '级' : '', row.path].filter(Boolean).join(' · '))
+      );
+      return box;
+    }
+    function details(id) {
+      const card = cards[id],
+        dialog = $('dialog');
+      $('#dialogTitle').textContent = card.name + ' · ' + card.kind;
+      const rows = card.rows.map((r) => {
+        const box = el('article', null, 'quote');
+        box.append(
+          el(
+            'b',
+            [r.role, r.level ? `${r.level}级` : '', r.name !== card.name ? r.name : '']
+              .filter(Boolean)
+              .join(' · '),
+            'gold'
+          ),
+          el('p', r.text),
+          el('small', r.path)
+        );
+        return box;
+      });
+      $('#full').replaceChildren(...(rows.length ? rows : [el('p', '本批未提供说明。')]));
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    }
+    function proof(edge, other, button) {
+      for (const b of $('#links').children) b.setAttribute('aria-pressed', b === button);
+      const top = el('div', null, 'row'),
+        grid = el('div', null, 'grid');
+      top.append(el('h2', edge.topic), el('span', '机制推导', 'badge'));
+      const go = el('button', '从' + cards[other].name + '继续探索 →', 'end gold');
+      go.onclick = () => {
+        if (![...document.querySelectorAll('#list button')].some((b) => b.dataset.id === other))
+          resetFilters();
+        choose(other, edge);
+        reveal();
+        $('.hero').scrollIntoView({ block: 'nearest' });
+      };
+      top.append(go);
+      const left = cards[edge.a].rows.find((r) => r.path === edge.src),
+        right = cards[edge.b].rows.find((r) => r.path === edge.dst);
+      grid.append(
+        quote(edge.a, left, edge.directed ? '触发来源' : '关联组件'),
+        quote(edge.b, right, edge.directed ? '响应组件' : '关联组件')
+      );
+      $('#proof').replaceChildren(top, grid, el('p', edge.note, 'note'));
+    }
+    function links(preferred) {
+      const topic = $('#topic').value,
+        box = $('#links'),
+        results = byCard.get(selected).filter((e) => !topic || topic === e.topic);
+      box.replaceChildren();
+      $('#count').textContent = results.length + ' 条线索';
+      for (const e of results) {
+        const other = e.a === selected ? e.b : e.a,
+          card = cards[other],
+          b = el('button', null, 'tile'),
+          caption = el('span', card.name);
+        caption.append(el('small', e.topic));
+        b.append(portrait(card), caption);
+        b.onclick = () => proof(e, other, b);
+        box.append(b);
+      }
+      if (results.length) box.children[Math.max(0, results.indexOf(preferred))].click();
+      else
+        $('#proof').replaceChildren(
+          el('p', '当前规则还没有匹配到搭档。可查阅完整卡面，或换一张牌探索。', 'empty')
+        );
+    }
+    function choose(id, preferred) {
+      selected = id;
+      for (const b of document.querySelectorAll('#list button'))
+        b.setAttribute('aria-pressed', b.dataset.id === id);
+      const card = cards[id],
+        hero = $('.hero');
+      $('#meta').textContent = [card.kind, card.faction].filter(Boolean).join('  /  ');
+      hero.querySelector('h1').textContent = card.name;
+      const first = card.rows[0];
+      $('#base').textContent = first
+        ? (first.role === '基础' ? '' : first.role + ' · ') + first.text
+        : '本批未提供说明。';
+      hero.querySelector(':scope > img,:scope > .icon')?.remove();
+      if (card.image) {
+        const img = el('img');
+        img.src = card.image;
+        img.alt = '';
+        hero.append(img);
+      } else hero.append(portrait(card));
+      fill(
+        $('#topic'),
+        '全部机制',
+        byCard.get(id).map((e) => e.topic)
+      );
+      links(preferred);
+      if (board) updateReverse(id);
+    }
+    function resetFilters() {
+      $('#kind').value = '';
+      $('#search').value = '';
+      list();
+    }
+    function reveal() {
+      $('#list [aria-pressed=true]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+    $('#version').textContent = version;
+    fill(
+      $('#kind'),
+      '全部卡牌 · ' + ids.length,
+      ids.map((id) => cards[id].kind)
+    );
+    $('#kind').onchange = list;
+    $('#search').oninput = list;
+    $('#topic').onchange = () => links();
+    $('#reset').onclick = () => {
+      resetFilters();
+      choose(start);
+      reveal();
+    };
+    $('#details').onclick = () => details(selected);
+    $('#close').onclick = () => $('dialog').close();
+    ids.sort(
+      (a, b) => Number(b === start) - Number(a === start) || byCard.get(b).length - byCard.get(a).length
+    );
+    __BOARD_JS__
+    if (board) initBoard();
+    else {
+      list();
+      choose(start);
+    }
+  </script>
+</html>

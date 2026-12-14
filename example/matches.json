@@ -1,0 +1,92 @@
+{
+  "version": "v261210",
+  "season": "S2",
+  "date": "2026-12-13",
+  "mode": "万象大赛",
+  "segment": "合成测试数据",
+  "days": 7,
+  "matches": [
+    {
+      "id": "demo-0",
+      "date": "2026-12-13",
+      "placement": 1,
+      "heroes": [
+        "貂蝉",
+        "蔡文姬",
+        "吕布"
+      ]
+    },
+    {
+      "id": "demo-1",
+      "date": "2026-12-13",
+      "placement": 4,
+      "heroes": [
+        "蔡文姬",
+        "貂蝉"
+      ]
+    },
+    {
+      "id": "demo-2",
+      "date": "2026-12-13",
+      "placement": 2,
+      "heroes": [
+        "貂蝉",
+        "吕布"
+      ]
+    },
+    {
+      "id": "demo-3",
+      "date": "2026-12-13",
+      "placement": 3,
+      "heroes": [
+        "公孙离",
+        "叛誓者·牛魔"
+      ]
+    },
+    {
+      "id": "demo-4",
+      "date": "2026-12-13",
+      "placement": 6,
+      "heroes": [
+        "公孙离",
+        "虞姬"
+      ]
+    },
+    {
+      "id": "demo-5",
+      "date": "2026-12-13",
+      "placement": 2,
+      "heroes": [
+        "周瑜",
+        "神巫·云中神君"
+      ]
+    },
+    {
+      "id": "demo-6",
+      "date": "2026-12-13",
+      "placement": 1,
+      "heroes": [
+        "周瑜",
+        "瑶"
+      ]
+    },
+    {
+      "id": "demo-7",
+      "date": "2026-12-13",
+      "placement": 6,
+      "heroes": [
+        "女娲",
+        "盘古"
+      ]
+    },
+    {
+      "id": "demo-8",
+      "date": "2026-12-13",
+      "placement": 5,
+      "heroes": [
+        "女娲",
+        "妲己"
+      ]
+    }
+  ]
+}

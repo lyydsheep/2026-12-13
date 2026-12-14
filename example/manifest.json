@@ -1,0 +1,13 @@
+{
+  "version": "v261210",
+  "date": "2026-12-13",
+  "subset": true,
+  "sha256": {
+    "heroCards": "dfee36ccafeb6023229075503486fab49df47dc555c91efbd28f701f7aed5dd6",
+    "effectCards": "06a5f12438d29b643250fc61298a2cce57d886c94958ada9d63660ea835ed797",
+    "equipCards": "d2348d7ba17ffa22614d80145b299afe195bbe3450352523f6aafa3db9e81603",
+    "talentCards": "a2df2fec14ea7de4836a81d14afb050c9bde5c01d5111cd78f7c5b708c5211c4",
+    "lords": "e385d1ff7b75133d8dc39dc616a83f34cc391c9c2f063086b8c32d4b9c2638d4",
+    "teams": "d0248c31d119106cfadc3309d0b54d7743eefaf594cd8611e97aa148914e28cd"
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "heroCards": [
+    {
+      "id": 1091,
+      "name": "妲己",
+      "desc": "<a href=3><color=#ffffff><b>开团</b></color></a>：指定【建木】英雄获得法术暴击，且暴击率+ 1%。（每次<a href=13><color=#ffffff><b>合成</b></color></a>时额外提升1%）",
+      "heroCard": {
+        "skillList": [],
+        "keywordDescription": []
+      }
+    },
+    {
+      "id": 1821,
+      "name": "干将莫邪",
+      "desc": "干将莫邪在场时，获得特殊装备<color=#ffffff><b>双剑·雄</b></color>。",
+      "heroCard": {
+        "skillList": [],
+        "keywordDescription": []
+      }
+    },
+    {
+      "id": 1011681,
+      "name": "叛誓者·牛魔",
+      "desc": "<a href=3><color=#ffffff><b>开团</b></color></a>：牛魔等级+2，其他已觉醒英雄等级+1。",
+      "heroCard": {
+        "skillList": [],
+        "keywordDescription": []
+      }
+    },
+    {
+      "id": 1281,
+      "name": "曹操",
+      "desc": "<a href=11><color=#ffffff><b>整备</b></color></a>：随机触发1名【三分】英雄的<a href=1><color=#ffffff><b>登场</b></color></a>效果。",
+      "heroCard": {
+        "skillList": [],
+        "keywordDescription": []
+      }
+    },
+    {
+      "id": 1741,
+      "name": "虞姬",
+      "desc": "<a href=3><color=#ffffff><b>开团</b></color></a>：场上每有1个<a href=321><color=#ffffff><b>图腾</b></color></a>，自身及随机2名不同己方英雄等级+1。",
+      "heroCard": {
+        "skillList": [],
+        "keywordDescription": []
+      }
+    },
+    {
+      "id": 1891,
+      "name": "鬼谷子",
+      "desc": "在场时，召唤<a href=324><color=#ffffff><b>先知图腾</b></color></a>。",
+      "heroCard": {
+        "skillList": [],
+        "keywordDescription": []
+      }
+    },
+    {
+      "id": 1991,
+      "name": "公孙离",
+      "desc": "<a href=200><color=#ffffff><b>夺取</b></color></a>\n<a href=3><color=#ffffff><b>开团</b></color></a>：场上每有1名已觉醒英雄，攻击速度+20%。",
+      "heroCard": {
+        "skillList": [],
+        "keywordDescription": []
+      }
+    },
+    {
+      "id": 1841,
+      "name": "蔡文姬",
+      "desc": "每当你使用【三分】英雄牌时，等级最低的其他3名【三分】英雄等级+1。",
+      "heroCard": {
+        "skillList": [],
+        "keywordDescription": []
+      }
+    },
+    {
+      "id": 1521,
+      "name": "王昭君",
+      "desc": "本回合己方每累计施加3次<a href=22><color=#ffffff><b>控制效果</b></color></a>，随机3名英雄等级+1。",
+      "heroCard": {
+        "skillList": [],
+        "keywordDescription": []
+      }
+    },
+    {
+      "id": 1015061,
+      "name": "神巫·云中神君",
+      "desc": "<a href=100><color=#ffffff><b>闪现</b></color></a><a href=200><color=#ffffff>，<b>夺取</b></color></a>\n本回合己方每施加撕裂/冻结/灼烧效果3次，随机3名英雄等级永久+1。",
+      "heroCard": {
+        "skillList": [],
+        "keywordDescription": []
+      }
+    },
+    {
+      "id": 1561,
+      "name": "张良",
+      "desc": "每当你的单位触发<a href=3><color=#ffffff><b>开团</b></color></a>效果时，场上随机3名己方英雄等级永久+1。",
+      "heroCard": {
+        "skillList": [],
+        "keywordDescription": []
+      }
+    },
+    {
+      "id": 5771,
+      "name": "少司缘",
+      "desc": "在场时，召唤<a href=323><color=#ffffff><b>因缘图腾</b></color></a>。",
+      "heroCard": {
+        "skillList": [],
+        "keywordDescription": []
+      }
+    },
+    {
+      "id": 1411,
+      "name": "貂蝉",
+      "desc": "<a href=1><color=#ffffff><b>登场</b></color></a>：【三分】英雄等级+1。",
+      "heroCard": {
+        "skillList": [],
+        "keywordDescription": []
+      }
+    },
+    {
+      "id": 5051,
+      "name": "瑶",
+      "desc": "<a href=3><color=#ffffff><b>开团</b></color></a>：自身的首件普通装备分享给随机3名友方英雄（持续15秒）。",
+      "heroCard": {
+        "skillList": [],
+        "keywordDescription": []
+      }
+    },
+    {
+      "id": 1271,
+      "name": "甄姬",
+      "desc": "<a href=1><color=#ffffff><b>登场</b></color></a>：获得1张其他的<color=#ffffff><b>登场</b></color>英雄牌。",
+      "heroCard": {
+        "skillList": [],
+        "keywordDescription": []
+      }
+    },
+    {
+      "id": 1061,
+      "name": "小乔",
+      "desc": "每当你的英雄触发<a href=1><color=#ffffff><b>登场</b></color></a>效果时，随机3名英雄等级+1。",
+      "heroCard": {
+        "skillList": [],
+        "keywordDescription": []
+      }
+    },
+    {
+      "id": 5291,
+      "name": "盘古",
+      "desc": "<a href=18><color=#ffffff><b>神性</b></color></a>\n盘古在战场中时，额外视为场上人数最多的其他阵营英雄。",
+      "heroCard": {
+        "skillList": [],
+        "keywordDescription": [
+          {
+            "name": "神性",
+            "desc": "自动选取自身周围1格内等级最高的非神性【建木】英雄，装备其幻形法器（不可摧毁）。战斗开始时吸收该英雄，临时获得其等级。"
+          }
+        ]
+      }
+    },
+    {
+      "id": 1791,
+      "name": "女娲",
+      "desc": "<a href=18><color=#ffffff><b>神性</b></color></a>\n每当你对女娲使用效果牌时，获得3层【女娲神力】。",
+      "heroCard": {
+        "skillList": [],
+        "keywordDescription": [
+          {
+            "name": "神性",
+            "desc": "自动选取自身周围1格内等级最高的非神性【建木】英雄，装备其幻形法器（不可摧毁）。战斗开始时吸收该英雄，临时获得其等级。"
+          }
+        ]
+      }
+    },
+    {
+      "id": 1231,
+      "name": "吕布",
+      "desc": "<a href=3><color=#ffffff><b>开团</b></color></a>：等级最高的3名【三分】英雄获得20%物理和法术吸血，若目标为吕布，效果翻倍。",
+      "heroCard": {
+        "skillList": [],
+        "keywordDescription": []
+      }
+    },
+    {
+      "id": 1241,
+      "name": "周瑜",
+      "desc": "<a href=1><color=#ffffff><b>登场</b></color></a>：全体英雄等级+1。",
+      "heroCard": {
+        "skillList": [
+          {
+            "id": 12400,
+            "desc": "周瑜召唤火焰，对周围2格范围内敌人造成<color=#d487e4>100+50%法术攻击力的法术伤害</color>并<color=#9ff5d0>恢复自身100+50%法术攻击力生命值</color>，同时会留下焦土，持续至周瑜被击败。焦土内的敌人每秒被施加一次灼烧效果，而周瑜每秒<color=#9ff5d0>恢复10%法术攻击力+2%最大生命值的生命值</color>。",
+            "enhanceSkill": {
+              "isOpenEnhance": true,
+              "params": [
+                {
+                  "level": 10,
+                  "desc": "火焰的伤害和恢复提升至100+120%法术攻击力，焦土恢复效果的法术攻击力部分提升至20%"
+                },
+                {
+                  "level": 40,
+                  "desc": "施放技能时会对焦土内的敌人唤出火焰风暴，造成100+150%法术攻击力的法术伤害和1.5秒眩晕"
+                },
+                {
+                  "level": 100,
+                  "desc": "火焰的伤害和恢复提升至150+180%法术攻击力，焦土恢复效果的最大生命值系数提升至6%，战斗开始时将整个战场化为焦土"
+                }
+              ]
+            }
+          }
+        ],
+        "keywordDescription": []
+      }
+    }
+  ]
+}
